@@ -2,5 +2,8 @@
   // 정적 파일만 보낸다 — 서버 코드는 없다
   "name": "susuread",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./public" },
+  // ….workers.dev 주소는 쓰고, 판마다 따로 생기는 미리보기 주소는 쓰지 않는다
+  "workers_dev": true,
+  "preview_urls": false
 }
