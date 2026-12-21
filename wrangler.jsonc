@@ -1,0 +1,6 @@
+{
+  // 정적 파일만 보낸다 — 서버 코드는 없다
+  "name": "susuread",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}

@@ -23,3 +23,5 @@ TXT · EPUB 파일을 소리 내어 읽어 주는 앱 수수리드(SusuRead)의 
 ## 배포
 
 정적 파일뿐이라 `public/` 을 그대로 올리면 됩니다. 빌드 명령은 비우고 출력 폴더를 `public` 으로 지정합니다.
+
+Cloudflare Workers 로 게시한다. `wrangler.jsonc` 가 `public/` 을 그대로 보내도록 정한다 — 빌드 명령은 비우고 배포 명령은 `npx wrangler deploy`. Cloudflare 의 프로젝트 이름은 이 파일의 `name`(`susuread`)과 같아야 한다. `main` 에 올리면 저절로 다시 게시된다.
