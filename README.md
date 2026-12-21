@@ -8,6 +8,7 @@ TXT · EPUB 파일을 소리 내어 읽어 주는 앱 수수리드(SusuRead)의 
 | `public/privacy.html` | 개인정보처리방침 (초안 — 시행일은 출시일에 맞춰 적는다) |
 | `public/en/privacy.html` | 개인정보처리방침 영어판. 오른쪽 위의 ENG / HAN 으로 오간다 |
 | `public/style.css` · `nav.js` | 모양 · 왼쪽 목차 표시. `nav.js` 없이도 모두 읽을 수 있다 |
+| `public/novel/` | 샘플 작품 소개 페이지. **손으로 고치지 않는다** — `oranke/susuread-novel` 의 Actions 가 릴리스 때마다 덮어쓴다. 대표 주소는 GitHub Pages 쪽이다 |
 | `public/img/` | 앱 화면 (Android · 앱 1.0.0) |
 
 ## 고치기

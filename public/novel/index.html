@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수수리드 샘플 작품</title>
+<meta name="description" content="오디오북형 리더 앱 수수리드에서 들을 수 있는 한국 근대소설 일곱 편을 내려받습니다.">
+<link rel="canonical" href="https://oranke.github.io/susuread-novel/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://oranke.github.io/susuread-novel/">
+<meta property="og:title" content="수수리드 샘플 작품">
+<meta property="og:description" content="오디오북형 리더 앱 수수리드에서 들을 수 있는 한국 근대소설 일곱 편을 내려받습니다.">
+<meta property="og:image" content="https://oranke.github.io/susuread-novel/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FEF7FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151218" media="(prefers-color-scheme: dark)">
+<style>
+/* 값의 정본은 DESIGN.md — 그 문서를 먼저 고치고 여기에 옮긴다 */
+:root {
+  color-scheme: light dark;
+  --primary: #68548E;
+  --on-primary: #FFFFFF;
+  --primary-container: #EBDDFF;
+  --on-primary-container: #4F3D74;
+  --tertiary-container: #FFD9E1;
+  --on-tertiary-container: #643B46;
+  --surface: #FEF7FF;
+  --on-surface: #1D1B20;
+  --on-surface-variant: #49454E;
+  --surface-container-low: #F8F1FA;
+  --outline-variant: #CBC4CF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #D3BCFD;
+    --on-primary: #38265C;
+    --primary-container: #4F3D74;
+    --on-primary-container: #EBDDFF;
+    --tertiary-container: #643B46;
+    --on-tertiary-container: #FFD9E1;
+    --surface: #151218;
+    --on-surface: #E7E0E8;
+    --on-surface-variant: #CBC4CF;
+    --surface-container-low: #1D1B20;
+    --outline-variant: #49454E;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 400 1rem/1.6 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page { max-width: 1008px; margin: 0 auto; padding: 32px 16px 48px; }
+a { color: var(--primary); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+h1 { font-size: 1.75rem; line-height: 1.3; }
+h2 { font-size: 1.375rem; line-height: 1.3; }
+h3 { font-size: 1.125rem; line-height: 1.4; }
+.meta { font-size: .875rem; line-height: 1.5; color: var(--on-surface-variant); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+header { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: center; }
+header img { display: block; width: 56px; height: 56px; border-radius: 12px; }
+header p { grid-column: 1 / -1; max-width: 40em; }
+
+section { margin-top: 48px; }
+.note { margin-top: 8px; max-width: 52em; color: var(--on-surface-variant); }
+.cards { list-style: none; display: grid; gap: 16px; margin-top: 16px; }
+.card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 16px;
+  padding: 16px;
+  background: var(--surface-container-low);
+  border-radius: 12px;
+}
+.cover {
+  grid-row: 1 / -1;
+  display: block;
+  width: 112px;
+  height: auto;
+  aspect-ratio: 720 / 1053;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .3);
+}
+.badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.33;
+  white-space: nowrap;
+  vertical-align: 2px;
+}
+.desc { margin-top: 8px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; align-self: end; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 24px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.43;
+  text-decoration: none;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.button:hover { background: var(--primary); color: var(--on-primary); }
+.button:focus-visible { border-radius: 24px; }
+.source { font-size: .875rem; }
+
+ol { margin-top: 16px; padding-left: 1.5em; max-width: 44em; }
+li + li { margin-top: 4px; }
+.cards li + li { margin-top: 0; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--outline-variant); }
+footer p { max-width: 52em; }
+footer p + p { margin-top: 8px; }
+
+/* 좁은 화면 — 표지 옆에는 제목 · 작가 · 분량만, 소개 글과 버튼은 그 아래에 카드 너비대로 */
+@media (max-width: 599px) {
+  .card { grid-template-rows: none; }
+  .cover { grid-row: auto; }
+  .head { align-self: center; }
+  .desc, .actions { grid-column: 1 / -1; }
+  .desc { margin-top: 12px; }
+}
+@media (min-width: 600px) { .page { padding: 48px 24px; } }
+@media (min-width: 840px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <img src="icon.svg" width="56" height="56" alt="">
+    <h1>수수리드 샘플 작품</h1>
+    <p>오디오북형 리더 앱 수수리드(SusuRead)에서 들을 수 있는 한국 근대소설 일곱 편입니다. 위키문헌의 원문을 앱이 읽기 좋게 장으로 나누었습니다.</p>
+  </header>
+  <main>
+    <section aria-labelledby="short">
+      <h2 id="short">단편</h2>
+      <p class="note">읽고 교정한 작품입니다.</p>
+      <ul class="cards">
+        <li class="card">
+          <img class="cover" src="bombom-thumb.webp" width="112" height="164" alt="「봄봄」 표지">
+          <div class="head">
+            <h3>봄봄</h3>
+            <p class="meta">김유정 · 1935</p>
+            <p class="meta">5장 · 11,025자</p>
+          </div>
+          <p class="desc">점순이 키가 자라면 성례를 시켜 주겠다는 장인 밑에서 삼 년 일곱 달째 일만 하는 데릴사위의 봄.</p>
+          <p class="actions">
+            <a class="button" href="https://github.com/oranke/susuread-novel/releases/latest/download/bombom.zip"><span class="sr">봄봄 </span>내려받기 · 155 KB</a>
+            <a class="source" href="https://ko.wikisource.org/w/index.php?oldid=458652"><span class="sr">봄봄 </span>원문 (위키문헌)</a>
+          </p>
+        </li>
+        <li class="card">
+          <img class="cover" src="nalgae-thumb.webp" width="112" height="164" alt="「날개」 표지">
+          <div class="head">
+            <h3>날개</h3>
+            <p class="meta">이상 · 1936</p>
+            <p class="meta">7장 · 22,135자</p>
+          </div>
+          <p class="desc">볕 들지 않는 33번지 윗방에서 아내가 놓고 가는 은화를 모으며 잠만 자던 ‘나’가 정오의 거리에 서기까지.</p>
+          <p class="actions">
+            <a class="button" href="https://github.com/oranke/susuread-novel/releases/latest/download/nalgae.zip"><span class="sr">날개 </span>내려받기 · 136 KB</a>
+            <a class="source" href="https://ko.wikisource.org/w/index.php?oldid=221326"><span class="sr">날개 </span>원문 (위키문헌)</a>
+          </p>
+        </li>
+        <li class="card">
+          <img class="cover" src="dongbaek-thumb.webp" width="112" height="164" alt="「동백꽃」 표지">
+          <div class="head">
+            <h3>동백꽃</h3>
+            <p class="meta">김유정 · 1936</p>
+            <p class="meta">4장 · 6,808자</p>
+          </div>
+          <p class="desc">감자를 거절당한 뒤로 닭싸움을 붙이며 못살게 구는 마름집 딸 점순이와, 그 속을 모르는 소작인의 아들 ‘나’.</p>
+          <p class="actions">
+            <a class="button" href="https://github.com/oranke/susuread-novel/releases/latest/download/dongbaek.zip"><span class="sr">동백꽃 </span>내려받기 · 173 KB</a>
+            <a class="source" href="https://ko.wikisource.org/w/index.php?oldid=465103"><span class="sr">동백꽃 </span>원문 (위키문헌)</a>
+          </p>
+        </li>
+        <li class="card">
+          <img class="cover" src="bsagam-thumb.webp" width="112" height="164" alt="「B사감과 러브레터」 표지">
+          <div class="head">
+            <h3>B사감과 러브레터</h3>
+            <p class="meta">현진건 · 1925</p>
+            <p class="meta">3장 · 5,228자</p>
+          </div>
+          <p class="desc">러브레터라면 질색하는 여학교 기숙사 사감 B여사. 깊은 밤 기숙사에 새어 나오는 수상한 속삭임의 정체.</p>
+          <p class="actions">
+            <a class="button" href="https://github.com/oranke/susuread-novel/releases/latest/download/bsagam.zip"><span class="sr">B사감과 러브레터 </span>내려받기 · 151 KB</a>
+            <a class="source" href="https://ko.wikisource.org/w/index.php?oldid=470248"><span class="sr">B사감과 러브레터 </span>원문 (위키문헌)</a>
+          </p>
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="long">
+      <h2 id="long">장편</h2>
+      <p class="note">분량이 커서 사람이 교정하지 않았습니다. 원문을 옮겨 적으며 생긴 결함이 있을 수 있습니다.</p>
+      <ul class="cards">
+        <li class="card">
+          <img class="cover" src="taepyeong-thumb.webp" width="112" height="164" alt="「태평천하」 표지">
+          <div class="head">
+            <h3>태평천하 <span class="badge">교정하지 않음</span></h3>
+            <p class="meta">채만식 · 1938</p>
+            <p class="meta">15장 · 160,846자</p>
+          </div>
+          <p class="desc">일제강점기 서울, 지금이야말로 태평천하라 믿는 만석꾼 윤직원 영감과 그 집안 사람들을 판소리 사설투로 그린 풍자.</p>
+          <p class="actions">
+            <a class="button" href="https://github.com/oranke/susuread-novel/releases/latest/download/taepyeong.zip"><span class="sr">태평천하 </span>내려받기 · 350 KB</a>
+            <a class="source" href="https://ko.wikisource.org/wiki/%ED%83%9C%ED%8F%89%EC%B2%9C%ED%95%98"><span class="sr">태평천하 </span>원문 (위키문헌)</a>
+          </p>
+        </li>
+        <li class="card">
+          <img class="cover" src="sangnoksu-thumb.webp" width="112" height="164" alt="「상록수」 표지">
+          <div class="head">
+            <h3>상록수 <span class="badge">교정하지 않음</span></h3>
+            <p class="meta">심훈 · 1935–1936</p>
+            <p class="meta">17장 · 244,088자</p>
+          </div>
+          <p class="desc">학생 계몽 운동에서 만난 박동혁과 채영신이 저마다 한곡리와 청석골로 내려가 농촌을 일으키려 애쓰는 이야기.</p>
+          <p class="actions">
+            <a class="button" href="https://github.com/oranke/susuread-novel/releases/latest/download/sangnoksu.zip"><span class="sr">상록수 </span>내려받기 · 414 KB</a>
+            <a class="source" href="https://ko.wikisource.org/wiki/%EC%83%81%EB%A1%9D%EC%88%98"><span class="sr">상록수 </span>원문 (위키문헌)</a>
+          </p>
+        </li>
+        <li class="card">
+          <img class="cover" src="mujeong-thumb.webp" width="112" height="164" alt="「무정」 표지">
+          <div class="head">
+            <h3>무정 <span class="badge">교정하지 않음</span></h3>
+            <p class="meta">이광수 · 1917</p>
+            <p class="meta">126장 · 319,911자</p>
+          </div>
+          <p class="desc">경성학교 영어 교사 이형식이 김장로의 딸 선형과 옛 은인의 딸 영채 사이에서 흔들리며 제 길을 찾아가는 이야기. 1917년 매일신보에 126회로 실렸다.</p>
+          <p class="actions">
+            <a class="button" href="https://github.com/oranke/susuread-novel/releases/latest/download/mujeong.zip"><span class="sr">무정 </span>내려받기 · 511 KB</a>
+            <a class="source" href="https://ko.wikisource.org/wiki/%EB%AC%B4%EC%A0%95"><span class="sr">무정 </span>원문 (위키문헌)</a>
+          </p>
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="how">
+      <h2 id="how">앱에서 여는 법</h2>
+      <ol>
+        <li>작품의 「내려받기」를 눌러 ZIP 파일을 다운로드 받습니다.</li>
+        <li>수수리드의 「내 서재」에서 「파일 가져오기」를 누릅니다.</li>
+        <li>내려받은 ZIP 파일을 선택하면 서재에 들어옵니다.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="meta">
+    <p>본문은 대한민국에서 저작재산권 보호기간이 만료되었습니다.</p>
+    <p>표지는 생성형 AI 로 만든 그림입니다.</p>
+    <p>출처는 각 작품마다 링크되어 있습니다.</p>
+  </footer>
+</div>
+</body>
+</html>
