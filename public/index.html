@@ -80,7 +80,7 @@
           <li><a href="#library-info">작품 정보와 표지 바꾸기</a></li>
           <li><a href="#library-delete">지우기</a></li>
         </ul></li>
-      <li><a href="#reader">듣고 읽기</a>
+      <li><a href="#reader">읽고 듣기</a>
         <ul>
           <li><a href="#reader-buttons">읽기 화면</a></li>
           <li><a href="#reader-touch">손으로 하는 동작</a></li>
@@ -127,17 +127,17 @@
 <main id="main">
 <h1 id="top">수수리드 사용 설명서</h1>
 <p class="lead">수수리드(SusuRead)는 가지고 있는 TXT · EPUB 파일을 소리 내어 읽어 주는 앱입니다. 처음이라면 <a href="#start-first">처음 들어 보기</a>부터 보세요.</p>
-<p class="meta">앱 1.0.0 기준 · 화면 그림은 Android 입니다. iPhone 도 단추와 메뉴 이름이 같습니다.</p>
+<p class="meta">앱 1.0.0 기준 · 화면 그림은 Android 입니다. iPhone 도 단추와 메뉴 이름은 같습니다.</p>
 
 <section id="start">
 <h2>시작하기</h2>
 
 <h3 id="start-about">어떤 앱인가요</h3>
-<p>글로 된 파일을 넣으면 오디오북처럼 들을 수 있습니다. 읽고 있는 문장은 화면에 색으로 표시됩니다.</p>
+<p>글로 된 파일을 넣으면 오디오북처럼 들을 수 있습니다. 읽고 있는 문장은 화면에 다른 색으로 강조됩니다..</p>
 <ul>
   <li>기기에 있는 한국어 음성으로 바로 들을 수 있습니다. 회원 가입도 인터넷 연결도 필요 없습니다.</li>
-  <li>더 자연스러운 목소리를 원하면 <a href="#voice-download">AI 음성 파일</a>을 한 번 내려받아 씁니다.</li>
-  <li>책을 파는 앱은 아닙니다. 읽을 파일은 직접 넣습니다.</li>
+  <li>더 자연스러운 목소리를 원하면 <a href="#voice-download">AI 음성 파일</a>을 한 번 내려받아 주세요.</li>
+  <li>이 앱은 책을 판매하는 앱이 아닙니다.</li>
 </ul>
 <p>Android 7.0 이상의 기기와 iOS 15 이상의 iPhone 에서 쓸 수 있습니다.</p>
 
@@ -157,12 +157,12 @@
 </div>
 
 <h3 id="start-more">작품 더 받기</h3>
-<p><a href="https://oranke.github.io/susuread-novel/">수수리드 샘플 작품</a>에서 한국 근대소설 일곱 편을 받을 수 있습니다.</p>
+<p><a href="./novel/">수수리드 샘플 작품</a>에서 한국 근대소설 일곱 편을 내려받을 수 있습니다.</p>
 <ol>
   <li>「내 서재」의 <svg class="i" role="img" aria-label="더 보기"><use href="#i-more_vert"/></svg> 단추를 누르고 <span class="n"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>「샘플 도서 내려받기」</span>를 누릅니다. 브라우저에 샘플 작품 페이지가 열립니다.</li>
   <li>원하는 작품의 「내려받기」를 누릅니다.</li>
   <li>수수리드로 돌아와 <a href="#import-file"><span class="n"><svg class="i" aria-hidden="true"><use href="#i-library_add"/></svg>「파일 가져오기」</span></a>를 누릅니다.</li>
-  <li>내려받은 ZIP 파일을 고릅니다. 압축은 풀지 않아도 됩니다.</li>
+  <li>내려받은 ZIP 파일을 선택합니다. 압축은 따로 풀지 않아도 됩니다.</li>
 </ol>
 </section>
 
@@ -173,9 +173,9 @@
 <table>
 <thead><tr><th scope="col">종류</th><th scope="col">설명</th></tr></thead>
 <tbody>
-<tr><th scope="row">TXT</th><td>글만 든 파일. 한글 인코딩(UTF-8 · CP949 등)은 자동으로 알아냅니다.</td></tr>
-<tr><th scope="row">EPUB</th><td>전자책 파일. 그림과 표지도 보입니다. DRM(복제 방지)이 걸린 파일은 열 수 없습니다.</td></tr>
-<tr><th scope="row">ZIP</th><td>TXT · EPUB 을 묶은 파일. 안의 폴더 구조 그대로 들어옵니다.</td></tr>
+<tr><th scope="row">TXT</th><td>글자만 들어있는 파일. 한글 인코딩(UTF-8 · CP949 등)은 자동으로 인식합니다.</td></tr>
+<tr><th scope="row">EPUB</th><td>전자책 파일. 그림과 표지를 지원합니다. DRM(복제 방지)이 걸린 파일은 지원하지 않습니다.</td></tr>
+<tr><th scope="row">ZIP</th><td>TXT · EPUB 을 묶은 파일. 압축파일 안의 폴더 구조 그대로 가져옵니다.</td></tr>
 </tbody>
 </table>
 
@@ -183,10 +183,10 @@
 <div>
 <h3 id="import-file">파일 가져오기</h3>
 <ol>
-  <li>「내 서재」의 <svg class="i" role="img" aria-label="더 보기"><use href="#i-more_vert"/></svg> 단추를 누르고 <span class="n"><svg class="i" aria-hidden="true"><use href="#i-library_add"/></svg>「파일 가져오기」</span>를 누릅니다. 화면 위쪽에도 같은 단추가 있습니다.</li>
-  <li>파일을 고릅니다. 첫 파일을 길게 누르면 여러 개를 함께 고를 수 있습니다.</li>
+  <li>「내 서재」의 <svg class="i" role="img" aria-label="더 보기"><use href="#i-more_vert"/></svg> 단추를 누르고 <span class="n"><svg class="i" aria-hidden="true"><use href="#i-library_add"/></svg>「파일 가져오기」</span>를 누릅니다.</li>
+  <li>파일을 고릅니다. 첫 파일을 길게 누르면 여러 개를 한꺼번에 고를 수 있습니다.</li>
 </ol>
-<p>작품 폴더 안에서 <span class="n"><svg class="i" aria-hidden="true"><use href="#i-library_add"/></svg>「파일 가져오기」</span>를 누르면 그 폴더로 들어갑니다.</p>
+<p>작품 폴더 안에서 <span class="n"><svg class="i" aria-hidden="true"><use href="#i-library_add"/></svg>「파일 가져오기」</span>를 누르면 현재 폴더로 가져옵니다.</p>
 </div>
 <figure><img src="img/picker.webp" width="540" height="883" alt="파일 선택 화면에서 ZIP 파일 네 개를 고른 모습"><figcaption>여러 파일을 함께 고르기</figcaption></figure>
 </div>
@@ -303,7 +303,7 @@
   <li><svg class="i" aria-hidden="true"><use href="#i-skip_next"/></svg><b>다음 파일</b></li>
   <li><svg class="i" aria-hidden="true"><use href="#i-playlist_play"/></svg><b>연속재생</b> — 켜고 끕니다.</li>
 </ul>
-<p>단추 위의 막대를 끌면 파일의 다른 곳으로 갑니다. 파일이 하나뿐이면 파일을 옮기는 단추와 연속재생 단추는 나오지 않습니다.</p>
+<p>단추 위의 막대를 끌면 파일의 다른 곳으로 갑니다. 파일이 하나뿐이면 파일을 옮기는 단추와 연속재생 단추는 표시되지 않습니다.</p>
 <p>읽던 자리는 파일마다 저절로 기억됩니다.</p>
 </div>
 <figure><img src="img/reader.webp" width="540" height="1132" alt="읽고 있는 문장이 보라색으로 표시된 읽기 화면"><figcaption>읽는 문장이 색으로 보입니다</figcaption></figure>
